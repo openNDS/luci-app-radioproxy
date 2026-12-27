@@ -1,0 +1,30 @@
+{
+	"luci-app-radioproxy": {
+		"description": "Grant access to Radio Proxy settings, streams, status and log",
+		"read": {
+			"ubus": {
+				"radioproxy": [
+					"status",
+					"streams",
+					"listeners"
+				]
+			},
+			"cgi-io": [
+				"exec"
+			],
+			"file": {
+				"/usr/sbin/radioproxy read_log": [
+					"exec"
+				]
+			},
+			"uci": [
+				"radioproxy"
+			]
+		},
+		"write": {
+			"uci": [
+				"radioproxy"
+			]
+		}
+	}
+}
