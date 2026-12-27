@@ -10,7 +10,7 @@ The source stays in this repository. The OpenWrt `luci` feed carries only `appli
 
 Services > Radio Proxy:
 
-* **Settings** — `config radioproxy 'general'` options in `/etc/config/radioproxy`.
+* **Settings** — `config radioproxy 'setup'` options in `/etc/config/radioproxy`.
 * **Streams** — `config stream` station list.
 * **Status** — live daemon, parent and per-station status over ubus (`ubus call radioproxy status`).
 * **Log** — `radioproxy read_log`.

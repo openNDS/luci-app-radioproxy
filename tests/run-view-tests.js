@@ -76,7 +76,7 @@ const fsMod = {
 	}
 };
 
-const uciData = { radioproxy: { general: { port: '2469', bind: 'lan', log_listeners: '1' } } };
+const uciData = { radioproxy: { setup: { port: '2469', bind: 'lan', log_listeners: '1' } } };
 const uci = {
 	load: function(pkg) { return Promise.resolve(uciData[pkg] || {}); },
 	get: function(pkg, sec, opt) { return (uciData[pkg] && uciData[pkg][sec]) ? uciData[pkg][sec][opt] : null; }

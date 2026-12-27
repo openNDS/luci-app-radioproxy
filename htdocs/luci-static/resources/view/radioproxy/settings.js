@@ -5,7 +5,7 @@
 'require view.radioproxy.common as common';
 
 /*
- * Radio Proxy settings: config radioproxy 'general' in /etc/config/radioproxy.
+ * Radio Proxy settings: config radioproxy 'setup' in /etc/config/radioproxy.
  * Defaults are shown as placeholders and options are written only when changed.
  * Copyright (C) 2026 Rob White <rob@blue-wave.net>
  * SPDX-License-Identifier: GPL-2.0-only
@@ -42,10 +42,10 @@ return view.extend({
 		var m = new form.Map('radioproxy', _('Radio Proxy Settings'),
 			_('Configure the radioproxy daemon. Defaults are shown as placeholders; Save & Apply reloads the service.'));
 
-		var port = uci.get('radioproxy', 'general', 'port') || '2469';
+		var port = uci.get('radioproxy', 'setup', 'port') || '2469';
 		var playerUrl = common.playerUrl(port);
 
-		var s = m.section(form.NamedSection, 'general', 'radioproxy', _('General Configuration'));
+		var s = m.section(form.NamedSection, 'setup', 'radioproxy', _('Setup'));
 		s.anonymous = false;
 		s.addremove = false;
 
@@ -161,10 +161,10 @@ return view.extend({
 
 		o = s.taboption('logging', form.ListValue, 'debuglevel', _('Debug Level'));
 		o.value('0', _('0 - Errors only'));
-		o.value('1', _('1 - Notices (default)'));
+		o.value('1', _('1 - Notices'));
 		o.value('2', _('2 - Info (log file only)'));
-		o.value('3', _('3 - Debug (log file only)'));
-		this.listDefault(o, '1');
+		o.value('3', _('3 - Debug (default, log file only)'));
+		this.listDefault(o, '3');
 
 		o = s.taboption('logging', form.Value, 'log_mountpoint', _('Log Mountpoint'));
 		o.placeholder = '/tmp';
